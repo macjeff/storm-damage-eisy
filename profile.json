@@ -1,0 +1,662 @@
+{
+  "editors": [
+    {
+      "id": "ED_CONTROLLER_ST",
+      "ranges": [
+        {
+          "subset": "0,1",
+          "uom": "25",
+          "names": {
+            "0": "Not Connected",
+            "1": "Connected"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sd_type",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-8",
+          "names": {
+            "0": "No Damage",
+            "1": "Tornado",
+            "2": "Hail",
+            "3": "Wind Damage",
+            "4": "Lightning",
+            "5": "Flooding",
+            "6": "Snow or Ice",
+            "7": "Strong Wind",
+            "8": "Other Report"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sd_any",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "No Damage",
+            "1": "Damage Reported"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sd_dir",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-8",
+          "names": {
+            "0": "None",
+            "1": "North",
+            "2": "Northeast",
+            "3": "East",
+            "4": "Southeast",
+            "5": "South",
+            "6": "Southwest",
+            "7": "West",
+            "8": "Northwest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sd_text",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0",
+          "names": {
+            "0": "None"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sd_mi",
+      "ranges": [
+        {
+          "uom": "116",
+          "min": 0,
+          "max": 1000,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "sd_min",
+      "ranges": [
+        {
+          "uom": "45",
+          "min": 0,
+          "max": 100000,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "sd_in",
+      "ranges": [
+        {
+          "uom": "105",
+          "min": 0,
+          "max": 100,
+          "step": 0.01,
+          "prec": 2
+        }
+      ]
+    },
+    {
+      "id": "sd_mph",
+      "ranges": [
+        {
+          "uom": "48",
+          "min": 0,
+          "max": 300,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "sd_count",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 10000,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "sd_risk",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-7",
+          "names": {
+            "0": "No Storms",
+            "1": "Thunderstorms",
+            "2": "Marginal Risk",
+            "3": "Slight Risk",
+            "4": "Enhanced Risk",
+            "5": "Moderate Risk",
+            "6": "High Risk",
+            "7": "Not Available"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sd_prop",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-1",
+          "names": {
+            "0": "All Clear",
+            "1": "Check Your Property"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sd_place",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-2",
+          "names": {
+            "0": "No Damage",
+            "1": "Damage Reported",
+            "2": "Close Damage"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sd_yes",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-1",
+          "names": {
+            "0": "No",
+            "1": "Yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sd_past",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-1",
+          "names": {
+            "0": "No Reports",
+            "1": "Reports On File"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sd_pct",
+      "ranges": [
+        {
+          "uom": "51",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "sd_days",
+      "ranges": [
+        {
+          "uom": "10",
+          "min": 0,
+          "max": 9999,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    }
+  ],
+  "nodedefs": [
+    {
+      "id": "controller",
+      "name": "StormDamage",
+      "icon": "GenericCtl",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "ED_CONTROLLER_ST"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "REFRESH",
+            "name": "Update Now",
+            "native": "false"
+          },
+          {
+            "id": "TEST",
+            "name": "Test Report (5 minutes)",
+            "native": "false"
+          },
+          {
+            "id": "RESTART",
+            "name": "Restart Plugin",
+            "native": "false"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "report",
+      "name": "Storm Report",
+      "icon": "Weather",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Report",
+          "editor": "sd_type"
+        },
+        {
+          "id": "GV1",
+          "name": "Distance",
+          "editor": "sd_mi"
+        },
+        {
+          "id": "GV2",
+          "name": "Direction From You",
+          "editor": "sd_dir"
+        },
+        {
+          "id": "GV3",
+          "name": "Minutes Ago",
+          "editor": "sd_min"
+        },
+        {
+          "id": "GV4",
+          "name": "Hail Size",
+          "editor": "sd_in"
+        },
+        {
+          "id": "GV5",
+          "name": "Wind Speed",
+          "editor": "sd_mph"
+        },
+        {
+          "id": "GV6",
+          "name": "Place",
+          "editor": "sd_text"
+        },
+        {
+          "id": "GV7",
+          "name": "Details 1",
+          "editor": "sd_text"
+        },
+        {
+          "id": "GV8",
+          "name": "Details 2",
+          "editor": "sd_text"
+        },
+        {
+          "id": "GV9",
+          "name": "Details 3",
+          "editor": "sd_text"
+        },
+        {
+          "id": "GV10",
+          "name": "Details 4",
+          "editor": "sd_text"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "summary",
+      "name": "Damage Summary",
+      "icon": "Sensor",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Area",
+          "editor": "sd_any"
+        },
+        {
+          "id": "GV1",
+          "name": "Reports",
+          "editor": "sd_count"
+        },
+        {
+          "id": "GV2",
+          "name": "Wind Damage (Trees, Lines)",
+          "editor": "sd_count"
+        },
+        {
+          "id": "GV3",
+          "name": "Hail",
+          "editor": "sd_count"
+        },
+        {
+          "id": "GV4",
+          "name": "Lightning",
+          "editor": "sd_count"
+        },
+        {
+          "id": "GV5",
+          "name": "Flooding",
+          "editor": "sd_count"
+        },
+        {
+          "id": "GV6",
+          "name": "Tornado",
+          "editor": "sd_count"
+        },
+        {
+          "id": "GV7",
+          "name": "Snow or Ice",
+          "editor": "sd_count"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "outlook",
+      "name": "Storm Outlook",
+      "icon": "Weather",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Risk",
+          "editor": "sd_risk"
+        },
+        {
+          "id": "GV1",
+          "name": "Tornado Chance",
+          "editor": "sd_pct"
+        },
+        {
+          "id": "GV2",
+          "name": "Damaging Wind Chance",
+          "editor": "sd_pct"
+        },
+        {
+          "id": "GV3",
+          "name": "Large Hail Chance",
+          "editor": "sd_pct"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "outlook3",
+      "name": "Storm Outlook Day 3",
+      "icon": "Weather",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Risk",
+          "editor": "sd_risk"
+        },
+        {
+          "id": "GV4",
+          "name": "Severe Storm Chance",
+          "editor": "sd_pct"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "property",
+      "name": "Property Check",
+      "icon": "Sensor",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Property",
+          "editor": "sd_prop"
+        },
+        {
+          "id": "GV1",
+          "name": "Reason",
+          "editor": "sd_type"
+        },
+        {
+          "id": "GV2",
+          "name": "Distance",
+          "editor": "sd_mi"
+        },
+        {
+          "id": "GV3",
+          "name": "Direction From You",
+          "editor": "sd_dir"
+        },
+        {
+          "id": "GV4",
+          "name": "Hail Size",
+          "editor": "sd_in"
+        },
+        {
+          "id": "GV5",
+          "name": "Wind Speed",
+          "editor": "sd_mph"
+        },
+        {
+          "id": "GV6",
+          "name": "Minutes Ago",
+          "editor": "sd_min"
+        },
+        {
+          "id": "GV7",
+          "name": "Place",
+          "editor": "sd_text"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "CLEAR",
+            "name": "Clear Alert",
+            "native": "false"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "place",
+      "name": "Storm Place",
+      "icon": "Sensor",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Damage",
+          "editor": "sd_place"
+        },
+        {
+          "id": "GV1",
+          "name": "New Report",
+          "editor": "sd_yes"
+        },
+        {
+          "id": "GV2",
+          "name": "Reports",
+          "editor": "sd_count"
+        },
+        {
+          "id": "GV3",
+          "name": "Closest Distance",
+          "editor": "sd_mi"
+        },
+        {
+          "id": "GV4",
+          "name": "Closest Type",
+          "editor": "sd_type"
+        },
+        {
+          "id": "GV5",
+          "name": "Closest Minutes Ago",
+          "editor": "sd_min"
+        },
+        {
+          "id": "GV6",
+          "name": "Town",
+          "editor": "sd_text"
+        },
+        {
+          "id": "GV7",
+          "name": "Risk Today",
+          "editor": "sd_risk"
+        },
+        {
+          "id": "GV8",
+          "name": "Risk Tomorrow",
+          "editor": "sd_risk"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "history",
+      "name": "Storm History",
+      "icon": "Sensor",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Past Year",
+          "editor": "sd_past"
+        },
+        {
+          "id": "GV1",
+          "name": "Hail Reports",
+          "editor": "sd_count"
+        },
+        {
+          "id": "GV2",
+          "name": "Wind Damage Reports",
+          "editor": "sd_count"
+        },
+        {
+          "id": "GV3",
+          "name": "Tornado Reports",
+          "editor": "sd_count"
+        },
+        {
+          "id": "GV4",
+          "name": "Largest Hail",
+          "editor": "sd_in"
+        },
+        {
+          "id": "GV5",
+          "name": "Days Since Hail",
+          "editor": "sd_days"
+        },
+        {
+          "id": "GV6",
+          "name": "Days Since Wind Damage",
+          "editor": "sd_days"
+        },
+        {
+          "id": "GV7",
+          "name": "Report 1",
+          "editor": "sd_text"
+        },
+        {
+          "id": "GV8",
+          "name": "Report 2",
+          "editor": "sd_text"
+        },
+        {
+          "id": "GV9",
+          "name": "Report 3",
+          "editor": "sd_text"
+        },
+        {
+          "id": "GV10",
+          "name": "Report 4",
+          "editor": "sd_text"
+        },
+        {
+          "id": "GV11",
+          "name": "Report 5",
+          "editor": "sd_text"
+        },
+        {
+          "id": "GV12",
+          "name": "Report 6",
+          "editor": "sd_text"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    }
+  ]
+}
