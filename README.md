@@ -1,29 +1,6 @@
-# Storm Damage for eisy
+# Storm Damage
 
 NEW in 1.1: Now supports UD Mobile and Alexa direct alerts (requires the [Alexa Devices plugin](https://github.com/macjeff/alexa-devices-eisy)).
-
-![Storm Damage nodes on the eisy](storm-damage.png)
-
-Get warned before a storm, and know when to check your house after one: severe storm outlooks and reports of tornadoes, wind damage and large hail measured from your actual street address, ready for your programs. No account and no key.
-
-- Enter your actual street address, not just a ZIP code, so distances are from your house (a ZIP code works too)
-- Storm Outlook for today, tomorrow and day 3: from No Storms up to High Risk, with tornado, damaging wind and large hail chances
-- Check Your Property: turns on when a tornado, wind damage or large hail is reported close to home, and stays on until you clear it. You set the distance and hail size
-- Storm History: hail, wind damage and tornado reports near you for the past year, with the six latest dates, handy when you talk to a roofer or insurer
-- Up to four extra ZIP codes, such as a cabin, an office or family, each with its damage reports and storm risk
-- New, Latest and Closest Damage show the type, distance, direction, time, place, details, hail size and wind speed
-- Damage Summary counts wind damage (trees and power lines), hail, lightning, flooding, tornado and snow or ice reports
-- A Test Report button lets you try your programs on a calm day
-
-Program ideas: get a message when today's risk reaches Enhanced, or when Check Your Property turns on.
-
-Good to know: United States only; storm outlooks cover the lower 48. Reports come from spotters and emergency crews and can arrive hours later, so this is not a safety warning system, and a history of reports is not proof of damage to your home. There is no county setting; you choose the radius. A street address is looked up with the free US Census Bureau service, and ZIP codes with the free zippopotam.us service, to find their map position. Data: NOAA Storm Prediction Center outlooks, and National Weather Service Local Storm Reports through the Iowa Environmental Mesonet. Not affiliated with NOAA or Iowa State University.
-
-7-day free trial.
-
-FULLY COMPATIBLE WITH NEW EISY PLUGINS.
-
-## Setup and settings
 
 Warns you before a storm, shows the damage reported near you, and tells you when to check your own property.
 
@@ -85,7 +62,7 @@ Supports direct UD Mobile alerts, with no program to write: damaging weather rep
 1. On your phone, install the UD Mobile app, sign in to this eisy and allow notifications.
 2. In this plugin's Configuration, add a custom parameter named `phone_alerts` with the value `yes`, and Save.
 3. Optional: to alert one UD Mobile group only, add `alert_group` with the group's name exactly as UD Mobile shows it.
-4. Optional: add `alert_skip` with the alerts you do not want, separated by commas: property, risk, damage, places.
+4. Optional: add `alert_skip` with the alerts you do not want, separated by commas: property, risk, damage, places. The damage alerts include the reports themselves, for example: wind damage: tree down on road, 3 mi NW, Reston, Fairfax VA (up to three at a time; a new alert comes only for a report not told before).
 5. Reload the eisy page, open the Storm Damage Controller node and press **Send Test Alert**.
 
 ## Alexa alerts
@@ -103,13 +80,3 @@ Supports Alexa alerts (requires the Alexa Devices plugin): your Echo or speaker 
 ## Plugin notices
 
 The messages this plugin shows on its own page about a problem (a failed sign-in, a lost connection and the like) can also alert you. Each is a separate setting, off until you add it: add a custom parameter named `Alert on plugin problem to UD Mobile` with the value `yes`, and/or one named `Alert on plugin problem to Alexa` with the value `yes`, then Save. Optional: `notice_group` sends the UD Mobile ones to another group than `alert_group`. Each problem is sent once, when it first appears. Alexa speaks on the Echo or speaker group set in `alexa_device` (empty or 0 is All Devices) and needs the Alexa Devices plugin.
-
-## Changelog
-
-### 1.1.0 - December 27, 2026
-
-- New: direct UD Mobile alerts and Alexa alerts, off until you turn them on
-- New: Send Test Alert command on the controller node
-
-1.0.0 - December 27, 2026
-- First store release.
